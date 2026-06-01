@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CapitalFinance | Profesjonalne pożyczki i kredyty | Oprocentowanie od 2%</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0f2b3d;
+            --primary-dark: #0a1e2c;
+            --secondary: #d4af37;
+            --secondary-dark: #b8960e;
+            --accent: #1a6d8f;
+            --success: #2e7d64;
+            --gray-light: #f8f9fc;
+            --gray: #6c757d;
+            --dark: #212529;
+            --white: #ffffff;
+            --border: #e5e9f0;
+            --shadow: 0 10px 40px rgba(0,0,0,0.08);
+            --shadow-hover: 0 20px 50px rgba(0,0,0,0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--white);
+        }
+
+        /* Navigation */
+        .navbar {
+            background: var(--white);
+            padding: 1rem 5%;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        .navbar.scrolled {
+            padding: 0.8rem 5%;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+
+        .logo-text {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo-text span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .btn-nav {
+            background: var(--secondary);
+            color: var(--primary);
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+
+        .btn-nav:hover {
+            background: var(--secondary-dark);
+            color: var(--white);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            padding: 160px 5% 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=2000') center/cover;
+            opacity: 0.1;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--secondary);
+        }
+
+        .hero-stat-label {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        .contact-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-card h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        .range-container {
+            background: var(--gray-light);
+            padding: 1rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+        }
+
+        .range-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 10px;
+            background: var(--border);
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--secondary);
+            cursor: pointer;
+        }
+
+        .result-box {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: var(--white);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+
+        .result-box h4 {
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.9;
+        }
+
+        .result-box .amount {
+            font-size: 2.2rem;
+            font-weight: 800;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--secondary);
+            color: var(--primary);
+            padding: 1rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-submit:hover {
+            background: var(--secondary-dark);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 5%;
+            background: var(--gray-light);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .features-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: var(--shadow);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .feature-icon i {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        /* Offers Section */
+        .offers {
+            padding: 80px 5%;
+            background: var(--white);
+        }
+
+        .offers-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .offer-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--secondary);
+        }
+
+        .offer-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: var(--white);
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .offer-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .offer-price {
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        .offer-price small {
+            font-size: 0.9rem;
+            font-weight: 400;
+        }
+
+        .offer-body {
+            padding: 1.5rem;
+        }
+
+        .offer-body ul {
+            list-style: none;
+        }
+
+        .offer-body li {
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .offer-body li i {
+            color: var(--success);
+            width: 20px;
+        }
+
+        .offer-btn {
+            width: 100%;
+            background: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+            padding: 0.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .offer-btn:hover {
+            background: var(--secondary);
+            color: var(--primary);
+        }
+
+        /* Process Section */
+        .process {
+            padding: 80px 5%;
+            background: var(--gray-light);
+        }
+
+        .process-steps {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .step {
+            position: relative;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--secondary);
+            color: var(--primary);
+            font-size: 1.5rem;
+            font-weight: 800;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+
+        .step h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 5%;
+            background: var(--white);
+        }
+
+        .testimonials-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--gray-light);
+            padding: 2rem;
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            font-size: 5rem;
+            color: var(--secondary);
+            opacity: 0.2;
+            position: absolute;
+            top: 1rem;
+            left: 1.5rem;
+            font-family: Georgia, serif;
+        }
+
+        .testimonial-text {
+            position: relative;
+            z-index: 1;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .testimonial-author img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .testimonial-author h4 {
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .testimonial-author p {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .stars {
+            color: var(--secondary);
+            margin-top: 0.5rem;
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 80px 5%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-dark);
+            color: var(--white);
+            padding: 60px 5% 30px;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+        }
+
+        .footer-col h4 {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-col p {
+            opacity: 0.7;
+            line-height: 1.8;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-col ul li a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 3rem;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.6;
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+            }
+            .offers-grid,
+            .testimonials-grid,
+            .process-steps,
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .mobile-menu {
+                display: block;
+            }
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            .offers-grid,
+            .testimonials-grid,
+            .process-steps,
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-chart-line logo-icon"></i>
+                <div class="logo-text">Capital<span>Finance</span></div>
+            </div>
+            <div class="nav-links">
+                <a href="#home">Strona główna</a>
+                <a href="#offers">Oferty</a>
+                <a href="#process">Jak działa</a>
+                <a href="#testimonials">Opinie</a>
+                <a href="#contact" class="btn-nav">Skontaktuj się</a>
+            </div>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-medal"></i> Lider w finansowaniu 2026
+                </div>
+                <h1>Profesjonalne finansowanie dla Ciebie i Twojej firmy</h1>
+                <p>Oferujemy elastyczne rozwiązania finansowe od 3 000 zł do 500 000 zł z konkurencyjnym oprocentowaniem już od 2%. Szybka decyzja, przelew w 24h.</p>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">15 000+</div>
+                        <div class="hero-stat-label">Zadowolonych klientów</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">250M zł</div>
+                        <div class="hero-stat-label">Wypłaconych środków</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">98%</div>
+                        <div class="hero-stat-label">Pozytywnych decyzji</div>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-card" id="contact">
+                <h3>Złóż wniosek online</h3>
+                <form id="loanForm" onsubmit="submitForm(event)">
+                    <div class="form-group">
+                        <label>Imię i nazwisko</label>
+                        <input type="text" id="fullName" required placeholder="Jan Kowalski">
+                    </div>
+                    <div class="form-group">
+                        <label>Adres e-mail</label>
+                        <input type="email" id="emailAddress" required placeholder="jan@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Numer telefonu</label>
+                        <input type="tel" id="phoneNumber" required placeholder="+48 123 456 789">
+                    </div>
+                    <div class="range-container">
+                        <label>Wnioskowana kwota</label>
+                        <input type="range" id="loanAmount" min="3000" max="500000" value="50000" step="1000" oninput="updateAmount()">
+                        <div class="range-value" id="amountDisplay">50 000 zł</div>
+                    </div>
+                    <div class="range-container">
+                        <label>Okres spłaty (miesiące)</label>
+                        <input type="range" id="loanPeriod" min="1" max="180" value="60" step="1" oninput="updatePeriod()">
+                        <div class="range-value" id="periodDisplay">60 miesięcy</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Miesięczny dochód netto</label>
+                        <input type="number" id="monthlyIncome" required placeholder="5 000 zł">
+                    </div>
+                    <div class="form-group">
+                        <label>Cel finansowania</label>
+                        <select id="loanPurpose">
+                            <option value="">Wybierz cel</option>
+                            <option value="Renowacja mieszkania">Renowacja mieszkania</option>
+                            <option value="Zakup samochodu">Zakup samochodu</option>
+                            <option value="Rozwój firmy">Rozwój firmy</option>
+                            <option value="Konsolidacja długów">Konsolidacja długów</option>
+                            <option value="Edukacja">Edukacja</option>
+                            <option value="Inne">Inne</option>
+                        </select>
+                    </div>
+                    <div class="result-box">
+                        <h4>Szacowana miesięczna rata</h4>
+                        <div class="amount" id="monthlyPayment">0 zł</div>
+                        <small>Przy oprocentowaniu od 2% (RRSO 2%)</small>
+                    </div>
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-paper-plane"></i> Wyślij wniosek
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="section-header">
+            <h2>Dlaczego warto wybrać CapitalFinance?</h2>
+            <p>Oferujemy kompleksowe rozwiązania finansowe dostosowane do Twoich potrzeb</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3>Szybka decyzja</h3>
+                <p>Decyzja kredytowa w ciągu 15 minut. Bez zbędnej biurokracji i oczekiwania.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-percent"></i>
+                </div>
+                <h3>Konkurencyjne oprocentowanie</h3>
+                <p>Oprocentowanie już od 2%. Brak ukrytych kosztów i prowizji.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Bezpieczeństwo danych</h3>
+                <p>Twoje dane są bezpieczne. Szyfrowanie SSL i ochrona zgodna z RODO.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3>Elastyczne warunki</h3>
+                <p>Okres kredytowania od 1 do 180 miesięcy. Dostosuj ratę do swoich możliwości.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="offers" class="offers">
+        <div class="section-header">
+            <h2>Nasze produkty finansowe</h2>
+            <p>Wybierz ofertę dopasowaną do Twoich potrzeb</p>
+        </div>
+        <div class="offers-grid">
+            <div class="offer-card">
+                <div class="offer-header">
+                    <h3>Pożyczka gotówkowa</h3>
+                    <div class="offer-price">od 2%</div>
+                    <small>oprocentowanie</small>
+                </div>
+                <div class="offer-body">
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Kwota: 3 000 - 100 000 zł</li>
+                        <li><i class="fas fa-check-circle"></i> Okres: 1 - 84 miesiące</li>
+                        <li><i class="fas fa-check-circle"></i> Brak prowizji</li>
+                        <li><i class="fas fa-check-circle"></i> Decyzja online</li>
+                    </ul>
+                    <button class="offer-btn" onclick="scrollToContact()">Wybierz ofertę</button>
+                </div>
+            </div>
+            <div class="offer-card">
+                <div class="offer-header">
+                    <h3>Kredyt firmowy</h3>
+                    <div class="offer-price">od 1.8%</div>
+                    <small>oprocentowanie</small>
+                </div>
+                <div class="offer-body">
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Kwota: 10 000 - 500 000 zł</li>
+                        <li><i class="fas fa-check-circle"></i> Okres: 12 - 180 miesięcy</li>
+                        <li><i class="fas fa-check-circle"></i> Wsparcie doradcy</li>
+                        <li><i class="fas fa-check-circle"></i> Szybkie uruchomienie</li>
+                    </ul>
+                    <button class="offer-btn" onclick="scrollToContact()">Wybierz ofertę</button>
+                </div>
+            </div>
+            <div class="offer-card">
+                <div class="offer-header">
+                    <h3>Konsolidacja długów</h3>
+                    <div class="offer-price">od 2.5%</div>
+                    <small>oprocentowanie</small>
+                </div>
+                <div class="offer-body">
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Kwota: 5 000 - 250 000 zł</li>
+                        <li><i class="fas fa-check-circle"></i> Okres: 12 - 120 miesięcy</li>
+                        <li><i class="fas fa-check-circle"></i> Niższa miesięczna rata</li>
+                        <li><i class="fas fa-check-circle"></i> Bez dodatkowych opłat</li>
+                    </ul>
+                    <button class="offer-btn" onclick="scrollToContact()">Wybierz ofertę</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="process">
+        <div class="section-header">
+            <h2>Jak to działa?</h2>
+            <p>Proces ubiegania się o finansowanie jest prosty i szybki</p>
+        </div>
+        <div class="process-steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h4>Wypełnij wniosek</h4>
+                <p>Podstawowe informacje o Tobie i oczekiwanej kwocie</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h4>Oczekuj decyzji</h4>
+                <p>Analiza wniosku w ciągu 15 minut</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h4>Podpisz umowę</h4>
+                <p>Umowa online lub w oddziale</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h4>Otrzymaj środki</h4>
+                <p>Przelew na konto w 24 godziny</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="testimonials">
+        <div class="section-header">
+            <h2>Co mówią nasi klienci?</h2>
+            <p>Ponad 15 000 zadowolonych klientów i 98% pozytywnych opinii</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-text">
+                    "Bardzo profesjonalna obsługa. Otrzymałem finansowanie w ciągu 24 godzin. Oprocentowanie znacznie niższe niż w banku. Polecam każdemu!"
+                </div>
+                <div class="testimonial-author">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Klient">
+                    <div>
+                        <h4>Piotr Nowak</h4>
+                        <p>Właściciel firmy</p>
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-text">
+                    "Szybka decyzja, minimalna ilość formalności. Otrzymałem 50 000 zł na remont mieszkania. Proces bardzo przejrzysty."
+                </div>
+                <div class="testimonial-author">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Klientka">
+                    <div>
+                        <h4>Anna Kowalska</h4>
+                        <p>Klient indywidualny</p>
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-text">
+                    "CapitalFinance pomógł mi skonsolidować wszystkie długi. Teraz płacę jedną, niższą ratę. Bardzo polecam!"
+                </div>
+                <div class="testimonial-author">
+                    <img src="https://randomuser.me/api/portraits/men/67.jpg" alt="Klient">
+                    <div>
+                        <h4>Michał Wiśniewski</h4>
+                        <p>Konsolidacja długów</p>
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>15 000+</h3>
+                <p>Zadowolonych klientów</p>
+            </div>
+            <div class="stat-item">
+                <h3>250M zł</h3>
+                <p>Wypłaconych środków</p>
+            </div>
+            <div class="stat-item">
+                <h3>98%</h3>
+                <p>Pozytywnych decyzji</p>
+            </div>
+            <div class="stat-item">
+                <h3>15 min</h3>
+                <p>Średni czas decyzji</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <div class="logo" style="margin-bottom: 1rem;">
+                    <i class="fas fa-chart-line logo-icon"></i>
+                    <div class="logo-text">Capital<span>Finance</span></div>
+                </div>
+                <p>Profesjonalne rozwiązania finansowe od 2015 roku. Pomagamy klientom indywidualnym i firmom w uzyskaniu optymalnego finansowania.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Produkty</h4>
+                <ul>
+                    <li><a href="#">Pożyczka gotówkowa</a></li>
+                    <li><a href="#">Kredyt firmowy</a></li>
+                    <li><a href="#">Konsolidacja długów</a></li>
+                    <li><a href="#">Finansowanie inwestycji</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Informacje</h4>
+                <ul>
+                    <li><a href="#">O nas</a></li>
+                    <li><a href="#">Regulamin</a></li>
+                    <li><a href="#">Polityka prywatności</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Kontakt</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Kontakt</h4>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> noreply.kontakt.pl@gmail.com </li>
+                    <li><i class="fas fa-envelope"></i> noreply.kontakt.pl@gmail.com </li>
+                    <li><i class="fas fa-map-marker-alt"></i> ul. Finansowa 10, 00-001 Warszawa</li>
+                    <li><i class="fas fa-clock"></i> Pon-Pt: 8:00 - 20:00</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 CapitalFinance. Wszelkie prawa zastrzeżone. Przykładowe oprocentowanie 2% - 15% w zależności od oceny zdolności kredytowej.</p>
+        </div>
+    </footer>
+
+    <script>
+        function updateAmount() {
+            let amount = document.getElementById('loanAmount').value;
+            document.getElementById('amountDisplay').innerHTML = parseInt(amount).toLocaleString('pl-PL') + ' zł';
+            calculateMonthlyPayment();
+        }
+
+        function updatePeriod() {
+            let period = document.getElementById('loanPeriod').value;
+            let periodText = period + (period === 1 ? ' miesiąc' : (period < 5 ? ' miesiące' : ' miesięcy'));
+            document.getElementById('periodDisplay').innerHTML = periodText;
+            calculateMonthlyPayment();
+        }
+
+        function calculateMonthlyPayment() {
+            let amount = parseFloat(document.getElementById('loanAmount').value);
+            let period = parseFloat(document.getElementById('loanPeriod').value);
+            let rate = 0.02 / 12;
+            
+            if (period > 0 && amount > 0) {
+                let payment = (amount * rate * Math.pow(1 + rate, period)) / (Math.pow(1 + rate, period) - 1);
+                if (isFinite(payment)) {
+                    document.getElementById('monthlyPayment').innerHTML = Math.round(payment).toLocaleString('pl-PL') + ' zł';
+                } else {
+                    document.getElementById('monthlyPayment').innerHTML = Math.round(amount / period).toLocaleString('pl-PL') + ' zł';
+                }
+            }
+        }
+
+        function scrollToContact() {
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        window.onscroll = function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        };
+
+        function submitForm(event) {
+            event.preventDefault();
+            
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('emailAddress').value;
+            const phone = document.getElementById('phoneNumber').value;
+            const amount = document.getElementById('loanAmount').value;
+            const period = document.getElementById('loanPeriod').value;
+            const income = document.getElementById('monthlyIncome').value;
+            const purpose = document.getElementById('loanPurpose').value;
+            const payment = document.getElementById('monthlyPayment').innerText;
+            
+            if (!fullName || !email || !phone || !income) {
+                alert('Proszę wypełnić wszystkie wymagane pola.');
+                return;
+            }
+            
+            const subject = "NOWY WNIOSEK O FINANSOWANIE - " + fullName.toUpperCase();
+            
+            const message = `Szanowni Państwo,
+
+Niniejszym składam wniosek o finansowanie.
+
+--- DANE OSOBOWE ---
+Imię i nazwisko: ${fullName}
+Adres e-mail: ${email}
+Numer telefonu: ${phone}
+
+--- PARAMETRY FINANSOWANIA ---
+Wnioskowana kwota: ${parseInt(amount).toLocaleString('pl-PL')} zł
+Okres spłaty: ${period} miesięcy
+Miesięczny dochód netto: ${parseInt(income).toLocaleString('pl-PL')} zł
+Szacowana miesięczna rata: ${payment}
+
+--- DODATKOWE INFORMACJE ---
+Cel finansowania: ${purpose || 'Nie określono'}
+
+Z góry dziękuję za rozpatrzenie wniosku.
+
+Z poważaniem,
+${fullName}`;
+            
+            const encodedSubject = encodeURIComponent(subject);
+            const encodedMessage = encodeURIComponent(message);
+            const recipient = "kontakt@capitalfinance.pl";
+            
+            window.location.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${recipient}&su=${encodedSubject}&body=${encodedMessage}`;
+        }
+        
+        calculateMonthlyPayment();
+        
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenu.addEventListener('click', () => {
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '70px';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.backgroundColor = 'white';
+                navLinks.style.padding = '1rem';
+                navLinks.style.boxShadow = 'var(--shadow)';
+            }
+        });
+        
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                navLinks.style.display = '';
+                navLinks.style.flexDirection = '';
+                navLinks.style.position = '';
+                navLinks.style.backgroundColor = '';
+            }
+        });
+    </script>
+</body>
+</html>
